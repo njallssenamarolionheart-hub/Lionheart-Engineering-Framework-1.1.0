@@ -1,0 +1,5 @@
+interface:
+  display_name: "Test Driven Development"
+  short_description: "LEF workflow: test driven development"
+policy:
+  allow_implicit_invocation: true

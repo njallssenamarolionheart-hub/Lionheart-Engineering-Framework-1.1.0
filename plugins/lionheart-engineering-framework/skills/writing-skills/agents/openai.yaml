@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing Skills"
+  short_description: "LEF workflow: writing skills"
+policy:
+  allow_implicit_invocation: true

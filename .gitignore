@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.lef/
+*.sqlite3
+*.sqlite3-*
+*.sig
+*.request
+*.pem
+.env
+.env.*

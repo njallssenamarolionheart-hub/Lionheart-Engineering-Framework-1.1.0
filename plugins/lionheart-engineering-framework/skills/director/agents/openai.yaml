@@ -1,0 +1,4 @@
+interface:
+  display_name: "LEF DIRECTOR"
+  short_description: "Signed engineering orchestration and bounded task scheduling"
+  default_prompt: "Plan a dependency-aware, owner-authorized engineering examination."

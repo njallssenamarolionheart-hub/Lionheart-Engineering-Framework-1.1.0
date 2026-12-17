@@ -1,0 +1,5 @@
+interface:
+  display_name: "Using LEF"
+  short_description: "LEF workflow: using lef"
+policy:
+  allow_implicit_invocation: true

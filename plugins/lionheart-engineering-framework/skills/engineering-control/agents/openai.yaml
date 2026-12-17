@@ -1,0 +1,5 @@
+interface:
+  display_name: "Engineering Control"
+  short_description: "Track evidence, requirements and release gates"
+policy:
+  allow_implicit_invocation: true

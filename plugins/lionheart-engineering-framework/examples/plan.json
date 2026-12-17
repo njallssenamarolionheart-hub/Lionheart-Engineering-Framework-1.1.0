@@ -1,0 +1,7 @@
+{
+  "title": "Example: qualify a Python project",
+  "implementer": "implementer-name",
+  "risk": "standard",
+  "requirements": {"R1": "The project's actual unit test suite passes"},
+  "checks": [{"name": "unit", "kind": "test", "argv": ["python", "-m", "unittest", "discover", "-s", "tests"], "requirements": ["R1"], "timeout": 120}]
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Verification Before Completion"
+  short_description: "LEF workflow: verification before completion"
+policy:
+  allow_implicit_invocation: true

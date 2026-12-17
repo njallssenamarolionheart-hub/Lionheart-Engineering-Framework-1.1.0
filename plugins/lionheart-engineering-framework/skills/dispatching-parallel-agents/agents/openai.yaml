@@ -1,0 +1,5 @@
+interface:
+  display_name: "Dispatching Parallel Agents"
+  short_description: "LEF workflow: dispatching parallel agents"
+policy:
+  allow_implicit_invocation: true

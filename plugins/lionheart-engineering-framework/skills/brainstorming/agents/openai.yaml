@@ -1,0 +1,5 @@
+interface:
+  display_name: "Brainstorming"
+  short_description: "LEF workflow: brainstorming"
+policy:
+  allow_implicit_invocation: true

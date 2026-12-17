@@ -1,0 +1,20 @@
+{
+  "name": "lionheart-engineering",
+  "interface": {
+    "displayName": "Lionheart Engineering"
+  },
+  "plugins": [
+    {
+      "name": "lef",
+      "source": {
+        "source": "local",
+        "path": "./plugins/lionheart-engineering-framework"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Synthetic arithmetic verification",
+  "max_parallel": 2,
+  "budget_seconds": 30,
+  "tasks": [
+    {"id":"check-arithmetic","role":"benchmark","backend":"trusted-local","depends_on":[],"timeout":5,"attempts":1,"argv":["python3","-c","assert 2+2==4"]},
+    {"id":"check-strings","role":"auditor","backend":"trusted-local","depends_on":["check-arithmetic"],"timeout":5,"attempts":1,"argv":["python3","-c","assert 'demo'.upper()=='DEMO'"]}
+  ]
+}

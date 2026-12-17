@@ -1,0 +1,5 @@
+interface:
+  display_name: "Requesting Code Review"
+  short_description: "LEF workflow: requesting code review"
+policy:
+  allow_implicit_invocation: true

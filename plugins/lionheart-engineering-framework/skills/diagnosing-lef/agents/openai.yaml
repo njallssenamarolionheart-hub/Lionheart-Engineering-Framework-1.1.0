@@ -1,0 +1,5 @@
+interface:
+  display_name: "Diagnosing LEF"
+  short_description: "LEF workflow: diagnosing lef"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing Plans"
+  short_description: "LEF workflow: writing plans"
+policy:
+  allow_implicit_invocation: true

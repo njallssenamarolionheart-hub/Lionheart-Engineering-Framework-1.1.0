@@ -1,0 +1,5 @@
+interface:
+  display_name: "Subagent Driven Development"
+  short_description: "LEF workflow: subagent driven development"
+policy:
+  allow_implicit_invocation: true

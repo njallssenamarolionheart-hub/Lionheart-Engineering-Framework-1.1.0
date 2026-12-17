@@ -1,0 +1,5 @@
+interface:
+  display_name: "Using Git Worktrees"
+  short_description: "LEF workflow: using git worktrees"
+policy:
+  allow_implicit_invocation: true

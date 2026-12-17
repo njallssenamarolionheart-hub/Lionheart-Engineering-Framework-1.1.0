@@ -1,0 +1,44 @@
+{
+  "name": "lef",
+  "version": "1.2.0",
+  "description": "Codex-first engineering workflows with signed task orchestration, persistent evidence and bounded execution.",
+  "author": {
+    "name": "Lionheart Engineering Framework contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "brainstorming",
+    "subagent-driven-development",
+    "skills",
+    "planning",
+    "tdd",
+    "debugging",
+    "code-review",
+    "workflow",
+    "release-qualification",
+    "evidence",
+    "requirements"
+  ],
+  "skills": "./skills/",
+  "hooks": {},
+  "interface": {
+    "displayName": "Lionheart Engineering Framework",
+    "shortDescription": "Signed engineering orchestration",
+    "longDescription": "Plan, test and review software with Codex workflows and a signed, dependency-aware local engineering scheduler.",
+    "developerName": "Lionheart Engineering Framework",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "I've got an idea for something I'd like to build.",
+      "Let's add a feature to this project."
+    ],
+    "brandColor": "#B48A45",
+    "composerIcon": "./assets/lef.svg",
+    "logo": "./assets/lef.png",
+    "screenshots": []
+  }
+}

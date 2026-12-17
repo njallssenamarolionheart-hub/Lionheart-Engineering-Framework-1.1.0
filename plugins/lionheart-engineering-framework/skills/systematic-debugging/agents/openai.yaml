@@ -1,0 +1,5 @@
+interface:
+  display_name: "Systematic Debugging"
+  short_description: "LEF workflow: systematic debugging"
+policy:
+  allow_implicit_invocation: true
