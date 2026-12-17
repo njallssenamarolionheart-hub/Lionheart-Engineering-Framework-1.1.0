@@ -1,0 +1,4 @@
+interface:
+  display_name: "SENTINEL"
+  short_description: "Read-only committed-source security checks and signed evidence gates"
+  default_prompt: "Review the authorized release commit using SENTINEL and report actual findings, coverage and blockers."

@@ -1,4 +1,4 @@
-# Lionheart Engineering Framework (LEF) 1.2.0
+# Lionheart Engineering Framework (LEF) 1.3.0
 
 Professional AI-assisted software engineering for Codex. Independent MIT-licensed adaptation of Superpowers 7.1.0. See the plugin folder for NOTICE.md and LICENSE.
 
@@ -14,6 +14,10 @@ Plugin identifier: `lef`; skill references use `lef:<skill-name>`.
 
 Start a new coding session and explicitly select the `using-lef` skill or ask Codex to use it. The skill descriptions support implicit invocation, but automatic routing requires live Codex validation. For consistent project-level behavior, merge the provided AGENTS guidance into your project's existing AGENTS.md (do not overwrite it).
 
+## New in 1.3.0: SENTINEL
+
+Read-only committed-source security scanning, normalized evidence from six external scanner report formats, SHA-256 snapshot binding, independent Ed25519 attestations and a fail-closed security gate. See [SENTINEL technical guide](plugins/lionheart-engineering-framework/SENTINEL.md). Native checks are heuristic; external scanners must be run and verified separately. No automatic release or deployment.
+
 ## New in 1.2.0: DIRECTOR
 
 Signed task authorization and release gates, dependency DAG scheduling, persistent progress, bounded retries, separate workspace copies, optional isolated container/Codex adapters, and paired benchmark comparison tooling. See [DIRECTOR technical guide](plugins/lionheart-engineering-framework/DIRECTOR.md). The native trusted-local backend is not a sandbox. Live Docker, Codex and Windows qualification remain outstanding.
@@ -23,6 +27,7 @@ Signed task authorization and release gates, dependency DAG scheduling, persiste
 - `brainstorming`
 - `diagnosing-lef`
 - `director`
+- `sentinel`
 - `engineering-control`
 - `dispatching-parallel-agents`
 - `executing-plans`
@@ -42,7 +47,7 @@ Signed task authorization and release gates, dependency DAG scheduling, persiste
 
 Git and Bash are needed for the relevant engineering helpers; Node.js is needed for the optional local visual companion. Windows users can use Git Bash or WSL where appropriate. Graphviz is optional for graph rendering. Agent delegation depends on available Codex multi-agent tools; fall back to sequential review when unavailable. No Claude lifecycle hook or non-Codex plugin manifest is included. The visual companion uses local branding and binds to loopback by default. Session exports require owner approval and are not posted automatically. Project state uses `.lef/`; design records use `docs/lef/`. Existing upstream state is not migrated.
 
-This is a local release candidate, not an official published plugin. Installation, skill routing, Windows behavior and live multi-agent operation require qualification in Codex.
+This is a source-distributed release candidate, not an official marketplace plugin. Installation, skill routing, Windows behavior and live multi-agent operation require qualification in Codex.
 
 ## What's new in 1.1.0
 

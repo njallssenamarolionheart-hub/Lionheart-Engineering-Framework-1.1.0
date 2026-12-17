@@ -1,7 +1,7 @@
 {
   "name": "lef",
-  "version": "1.2.0",
-  "description": "Codex-first engineering workflows with signed task orchestration, persistent evidence and bounded execution.",
+  "version": "1.3.0",
+  "description": "Codex-first engineering workflows with signed orchestration, security evidence, persistent requirements and bounded execution.",
   "author": {
     "name": "Lionheart Engineering Framework contributors"
   },
@@ -23,8 +23,8 @@
   "hooks": {},
   "interface": {
     "displayName": "Lionheart Engineering Framework",
-    "shortDescription": "Signed engineering orchestration",
-    "longDescription": "Plan, test and review software with Codex workflows and a signed, dependency-aware local engineering scheduler.",
+    "shortDescription": "Engineering orchestration and security evidence",
+    "longDescription": "Plan, test and review software with Codex workflows, a signed local scheduler, and committed-source security qualification.",
     "developerName": "Lionheart Engineering Framework",
     "category": "Developer Tools",
     "capabilities": [

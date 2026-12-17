@@ -1,3 +1,22 @@
+# LEF 1.3.0 SENTINEL validation
+
+## Observed results
+
+- Windows, Python 3.14.7, Git 2.54.0, Git-bundled OpenSSL: 34 SENTINEL tests passed, 0 failed, 75.495 seconds. These use synthetic repositories, reports and temporary Ed25519 keys. The first invocation stopped because PowerShell treated test-runner stderr as an error; the corrected invocation completed.
+- The inherited SDD helper path, skill layout, skill size and systematic debugging shell suites passed in Git Bash on Windows after normalizing the temporary checkout. Two unchanged skills initially exceeded the byte-size limit because core.autocrlf converted LF to CRLF; the new .gitattributes enforces LF for text on fresh checkouts.
+- The inherited graph-rendering suite failed 11 of 18 assertions on Windows because Graphviz was unavailable. Its unchanged 1.2.0 implementation and test suite passed all 18 assertions on Linux with Graphviz installed. Windows graph rendering remains unqualified.
+- The unchanged 1.2.0 DIRECTOR and legacy controller Python suites were not rerun for this version; prior recorded results follow below.
+
+## Qualification boundaries
+
+Live Gitleaks, Semgrep, Trivy, Syft, OSV-Scanner and Bandit execution was not tested; import adapters were exercised with synthetic JSON and independent-signature fixtures. Cosign and CodeQL are not integrated. A native pass is not a complete security examination; actual signed external evidence is mandatory for the full security gate. No real independent signer or owner release qualification was obtained. The source is a release candidate, not a security-certified or production-qualified release. Live Codex, Docker and full cross-platform qualification remain outstanding.
+
+## Reproduce
+
+From the plugin directory, run python tests/sentinel/test_sentinel.py with Git and a trusted OpenSSL on PATH, or set LEF_TEST_OPENSSL to its absolute path. See SENTINEL.md for scan and gate usage.
+
+## Historical validation: version 1.2.0
+
 # LEF 1.2.0 DIRECTOR validation
 
 ## Observed local results
@@ -28,4 +47,4 @@ for t in tests/*/*.sh; do bash "$t" || exit 1; done
 - The signer keys authenticate signatures relative to trusted public keys, not real-world identities or substantive review. External anchors and separate signing environments are required for stronger assurance.
 - Process-group cleanup is best effort. A controller crash may leave external tasks requiring operator cleanup. Git-visible snapshots do not cover ignored files or all transient changes. The task runner does not automatically modify or merge source, and the legacy controller is still unauthenticated and unsandboxed.
 - The comparative tool is unit-tested with synthetic observations. No head-to-head AI results, token savings, model coordination, full security audit or superiority claim is established.
-- No proprietary project connections, release publication, deployment, or host installation was performed. Release candidate only.
+- At the time of this 1.2.0 validation, no proprietary project connections, release publication, deployment, or host installation had been performed.
