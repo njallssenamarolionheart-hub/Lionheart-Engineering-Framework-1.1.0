@@ -1,0 +1,4 @@
+interface:
+  display_name: "AUDITOR"
+  short_description: "Independent signed engineering evidence and requirement verification"
+  default_prompt: "Review the authorized commit and independently verify actual test evidence, traceability and security gates."

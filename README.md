@@ -1,4 +1,4 @@
-# Lionheart Engineering Framework (LEF) 1.3.0
+# Lionheart Engineering Framework (LEF) 1.4.0
 
 Professional AI-assisted software engineering for Codex. Independent MIT-licensed adaptation of Superpowers 7.1.0. See the plugin folder for NOTICE.md and LICENSE.
 
@@ -14,6 +14,10 @@ Plugin identifier: `lef`; skill references use `lef:<skill-name>`.
 
 Start a new coding session and explicitly select the `using-lef` skill or ask Codex to use it. The skill descriptions support implicit invocation, but automatic routing requires live Codex validation. For consistent project-level behavior, merge the provided AGENTS guidance into your project's existing AGENTS.md (do not overwrite it).
 
+## New in 1.4.0: AUDITOR and GUARDIAN
+
+Independent signed test-log verification, requirement-to-check traceability, pinned three-role trust policy, SENTINEL security evidence revalidation, and expiring authorization for an exact candidate and destination. See [AUDITOR and GUARDIAN technical guide](plugins/lionheart-engineering-framework/AUDITOR-GUARDIAN.md). Offline preflight only; no automatic publication, deployment, server-side branch enforcement or replay prevention.
+
 ## New in 1.3.0: SENTINEL
 
 Read-only committed-source security scanning, normalized evidence from six external scanner report formats, SHA-256 snapshot binding, independent Ed25519 attestations and a fail-closed security gate. See [SENTINEL technical guide](plugins/lionheart-engineering-framework/SENTINEL.md). Native checks are heuristic; external scanners must be run and verified separately. No automatic release or deployment.
@@ -28,6 +32,8 @@ Signed task authorization and release gates, dependency DAG scheduling, persiste
 - `diagnosing-lef`
 - `director`
 - `sentinel`
+- `auditor`
+- `guardian`
 - `engineering-control`
 - `dispatching-parallel-agents`
 - `executing-plans`

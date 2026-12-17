@@ -1,0 +1,4 @@
+interface:
+  display_name: "GUARDIAN"
+  short_description: "Exact-operation authorization and protected-release preflight"
+  default_prompt: "Verify the owner-authorized operation, signed audit and policy; report the offline preflight without modifying repositories."

@@ -1,3 +1,19 @@
+# LEF 1.4.0 AUDITOR and GUARDIAN validation
+
+## Observed results
+
+- Windows, Python 3.14.7, Git and Git-bundled OpenSSL: 33 AUDITOR/GUARDIAN tests passed, zero failed, in 44.663 seconds; synthetic source, logs, policies and keys only.
+- On the same Windows checkout, 34 SENTINEL regression tests passed (70.891 seconds), five benchmark tests passed, and 22 legacy engineering-control tests passed (129.119 seconds).
+- All 30 DIRECTOR tests were explicitly skipped on Windows because the suite requires POSIX. The unchanged DIRECTOR source and tests from the 1.2.0 archive were rerun on Linux: 30 passed in 106.313 seconds.
+- Four inherited shell suites passed in Git Bash on Windows. Graphviz is unavailable on this Windows host; the graph-rendering suite had 7 passes and 11 failures. The unchanged graph-rendering suite from the 1.2.0 archive passed all 18 assertions on Linux with Graphviz.
+- These are software integration tests, not independent human approval or proof of actual scanner execution.
+
+## Qualification boundaries
+
+AUDITOR and GUARDIAN are offline evidence verification and authorization preflight tools, not trusted CI enforcement, actual branch protection, a replay ledger, rollback automation or deployment software. The three signing roles must be independently controlled; no real private keys, actual signed independent review or owner qualification are bundled. Live Codex, Docker, external security tools and full cross-platform qualification remain outstanding. Public source release candidate only. See AUDITOR-GUARDIAN.md for trust boundaries, usage and limitations.
+
+## Historical validation: version 1.3.0
+
 # LEF 1.3.0 SENTINEL validation
 
 ## Observed results

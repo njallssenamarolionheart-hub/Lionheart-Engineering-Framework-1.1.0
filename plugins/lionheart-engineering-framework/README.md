@@ -1,4 +1,4 @@
-# Lionheart Engineering Framework (LEF) 1.3.0
+# Lionheart Engineering Framework (LEF) 1.4.0
 
 Professional AI-assisted software engineering for Codex. Independent MIT-licensed adaptation of Superpowers 7.1.0. See NOTICE.md and LICENSE.
 
@@ -20,6 +20,8 @@ Start a new coding session and explicitly select the `using-lef` skill or ask Co
 - `diagnosing-lef`
 - `director`
 - `sentinel`
+- `auditor`
+- `guardian`
 - `engineering-control`
 - `dispatching-parallel-agents`
 - `executing-plans`
@@ -44,6 +46,10 @@ This is a source-distributed release candidate, not an official marketplace plug
 ## 1.1.0 additions
 
 The `engineering-control` skill adds a Python 3.10+ executable controller for persistent evidence, requirements, high-risk checks, stale-source detection, reviewer and owner attestations, and release qualification. See [ENGINEERING_CONTROL.md](ENGINEERING_CONTROL.md) and [examples/plan.json](examples/plan.json). Local gates are not security boundaries and do not authorize deployment. Sixteen skills are included.
+
+## AUDITOR and GUARDIAN 1.4.0
+
+See [AUDITOR-GUARDIAN.md](AUDITOR-GUARDIAN.md) for pinned trust policy, independent signed evidence, requirement coverage and exact-operation release preflight. A passing offline gate never authorizes an automatic merge, push or deployment.
 
 ## SENTINEL 1.3.0
 
