@@ -90,7 +90,7 @@ class Tests(unittest.TestCase):
     def test_git_blob_verified(self):
         import base64, hashlib
         data=b'{}'; sha=hashlib.sha1(b"blob 2\x00"+data).hexdigest()
-        responses=[{"sha":"a"*40},{"truncated":False,"tree":[{"path":"package.json","type":"blob","mode":"100644","size":2,"sha":sha}]},{"encoding":"base64","content":base64.b64encode(data).decode()}]
+        responses=[{"sha":"a"*40,"commit":{"tree":{"sha":"b"*40}}},{"truncated":False,"tree":[{"path":"package.json","type":"blob","mode":"100644","size":2,"sha":sha}]},{"encoding":"base64","content":base64.b64encode(data).decode()}]
         class Response:
             def __init__(self,obj): self.obj=obj
             def __enter__(self): return self
@@ -107,7 +107,7 @@ class Tests(unittest.TestCase):
             def __enter__(self): return self
             def __exit__(self,*a): pass
             def read(self,*a): return json.dumps(self.obj).encode()
-        responses=[{"sha":"a"*40},{"truncated":True,"tree":[]}]
+        responses=[{"sha":"a"*40,"commit":{"tree":{"sha":"b"*40}}},{"truncated":True,"tree":[]}]
         class Opener:
             def open(self,req,timeout): return Response(responses.pop(0))
         with patch.object(mole,"build_opener",return_value=Opener()):

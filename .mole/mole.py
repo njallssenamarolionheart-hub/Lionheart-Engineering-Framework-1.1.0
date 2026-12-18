@@ -198,9 +198,12 @@ def github_scan(repo, ref, scan):
         if len(data)>MAX_RESPONSE: raise ValueError("response size limit")
         return json.loads(data)
     try:
-        commit=get("/commits/"+quote(ref,safe=""))["sha"]
-        if not HEX.fullmatch(commit): raise ValueError("invalid commit")
-        tree=get("/git/trees/"+commit+"?recursive=1")
+        snapshot=get("/commits/"+quote(ref,safe=""))
+        commit=snapshot["sha"]
+        tree_sha=snapshot["commit"]["tree"]["sha"]
+        if not HEX.fullmatch(commit) or not HEX.fullmatch(tree_sha):
+            raise ValueError("invalid commit or tree")
+        tree=get("/git/trees/"+tree_sha+"?recursive=1")
         if tree.get("truncated") is not False:
             scan.gap("<tree>","tree truncated or completeness unknown")
         for item in tree["tree"]:
