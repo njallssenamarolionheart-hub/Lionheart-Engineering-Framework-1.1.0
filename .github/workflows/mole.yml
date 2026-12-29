@@ -1,0 +1,51 @@
+# Copy to .github/workflows/mole.yml only after a clean baseline review.
+name: MOLE static preflight
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MOLE_GITHUB_TOKEN: ${{ github.token }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+      TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      REPOSITORY: ${{ github.repository }}
+    steps:
+      # Only the scanner from the trusted base is executed. PR files are read as data
+      # through the GitHub API; no checkout, dependencies, external actions or PR scripts.
+      - name: Inspect candidate commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import base64, hashlib, json, os, pathlib, re, urllib.request
+          repo=os.environ["REPOSITORY"]
+          sha=os.environ["BASE_SHA"]
+          if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",repo) or not re.fullmatch(r"[0-9a-f]{40}",sha):
+              raise SystemExit("Invalid trusted base")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          req=urllib.request.Request("https://api.github.com/repos/"+repo+"/contents/.mole/mole.py?ref="+sha,
+              headers={"Authorization":"Bearer "+os.environ["MOLE_GITHUB_TOKEN"],
+                       "Accept":"application/vnd.github+json","User-Agent":"MOLE-trusted-loader"})
+          with urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect).open(req,timeout=20) as response:
+              raw=response.read(524289)
+          if len(raw)>524288: raise SystemExit("Scanner response limit")
+          doc=json.loads(raw)
+          if doc.get("type")!="file" or doc.get("encoding")!="base64":
+              raise SystemExit("Scanner is not an ordinary encoded file")
+          data=base64.b64decode("".join(doc["content"].split()),validate=True)
+          blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()
+          if len(data)>262144 or len(data)!=doc.get("size") or blob!=doc.get("sha"):
+              raise SystemExit("Scanner size or Git blob identity failed")
+          pathlib.Path(os.environ["RUNNER_TEMP"],"mole.py").write_bytes(data)
+          PYTHON
+          python3 "$RUNNER_TEMP/mole.py" github "$REPOSITORY" --ref "$TARGET_SHA" --compare-ref "$BASE_SHA"
