@@ -1,4 +1,4 @@
-# M.O.L.E. 0.2.0
+# M.O.L.E. 0.3.0
 **Malware Observation, Lockdown & Exposure**  
 Stand-alone open-source defensive preflight for AI-agent and software-supply-chain attacks.
 
@@ -14,12 +14,33 @@ M.O.L.E. inspects repository control files before a trusted developer or AI agen
 | Exposure | Structured findings with rule, severity and path only; no raw matching lines |
 | Recovery | Manual incident response sequence; no destructive or credential-revoking actions |
 
-## What's new in 0.2.0
+## What's new in 0.3.0
+- A separate read-only GitHub inventory monitor tracks branch identities, head changes, additions/removals, default branch changes and reported protection changes.
+- Two matching observations are required before an inventory is considered stable. A change during inspection yields incomplete coverage.
+- Opt-in static inspection of immutable default or changed branch heads, with bounded work and explicit uninspected branches.
+- Versioned, checksummed, non-overwriting observation snapshots and safe incident triage. A checksum does not authenticate or approve a snapshot.
+- Optional policy exit codes for inventory drift and unprotected branches. No automatic GitHub or endpoint mutations.
+
+## 0.2.0 capabilities
 - Five exact published AI Hulud Git blob fingerprints (AIR Security, December 10, 2026). GitHub mode checks every returned blob identity, including renamed artifacts, and only downloads selected control files. Local mode fingerprints selected files only.
 - Expanded agent/MCP/IDE, build, lockfile and package-control coverage. JSON structures are inspected without invoking tools; JSONC or malformed agent JSON receives a review finding, not automatic malware attribution.
 - Change intelligence: added, modified and removed control files, including M.O.L.E.'s own deployment files, can be compared against a reviewed immutable base commit or an external baseline. Self-rule literals are not content-matched in `.mole/`; exact known-blob fingerprinting and drift coverage still apply.
 - Checks Git tree path uniqueness, commit identity, selected blob integrity, response size, and scanner bootstrap integrity in the example CI. Known artifact matches are blocking; heuristics are review findings. Exact hash matches are still investigation leads.
 - No malicious files are distributed; fingerprints and inert fixtures only.
+
+## Repository monitoring
+
+Run the monitor from a separately trusted extracted source package, on a clean system. It uses the same read-only GitHub token environment variable as the scanner. Its default is metadata-only.
+
+```sh
+python /trusted/mole_monitor.py OWNER/REPO --save-observation /trusted/observation.json
+python /trusted/mole_monitor.py OWNER/REPO --approved-baseline /trusted/reviewed.json --inspect changed --block-changes
+python /trusted/mole_monitor.py OWNER/REPO --inspect default --require-protected-branches
+```
+
+An observation is **not an approved baseline**. Independently review the repository identity, branch heads, account activity and protection/rulesets before designating a snapshot as reviewed. Keep approved baselines outside all inspected repositories with restricted permissions. The digest protects against accidental corruption, not intentional replacement.
+
+The monitor reports changes and recommends a response; it never disables workflows, revokes credentials, writes to GitHub, deletes or quarantines files, or contacts malicious infrastructure. Exit code 0 indicates no blocking findings within the selected scope, 1 denotes policy or high-severity findings, 2 denotes incomplete coverage. Urgent findings remain urgent even if the scan is incomplete. Use an independent scheduler if desired; no service is installed by this version. See [Monitoring operator guide](docs/monitoring.md).
 
 ## Safe operation
 Run M.O.L.E. itself from a separately trusted directory, preferably a clean machine or isolated read-only inspection environment. Do **not** start an AI coding session, IDE, package installation, build, checkout filter or other automation in a suspected repository.

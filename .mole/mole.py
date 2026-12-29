@@ -13,7 +13,7 @@ from urllib.parse import quote
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
 from urllib.error import HTTPError, URLError
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 RULESET = "2026-12-24"
 MAX_FILE = 8 * 1024 * 1024
 MAX_RESPONSE = 16 * 1024 * 1024
